@@ -1,14 +1,12 @@
 # Обновляемые файлы
-# Обновление заменяет только их. AGENTS.md - до строки-разделителя, блок «Мои правила» остаётся.
+# Обновление заменяет только их. AGENTS.md - до строки-границы, блок «Мои правила» остаётся. Индексы разделов не обновляются.
 .gitignore
 .opencode/agents/внешний.md
-.opencode/agents/обезличиватель.md
 .opencode/commands/done.md
 .opencode/commands/protocol.md
 .opencode/commands/review.md
 .opencode/commands/start.md
 .opencode/commands/week.md
-.opencode/skills/anonymize/SKILL.md
 .opencode/skills/doc-brief/SKILL.md
 .opencode/skills/meeting-protocol/SKILL.md
 .opencode/skills/onboarding/SKILL.md
@@ -19,27 +17,21 @@
 .opencode/skills/onboarding/steps/04-ritm.md
 .opencode/skills/onboarding/steps/05-kak-rabotat.md
 .opencode/skills/onboarding/steps/06-povtoryayushchiesya-zadachi.md
-.opencode/skills/onboarding/steps/07-chuvstvitelnye-dokumenty.md
-.opencode/skills/onboarding/steps/08-proverka-pravil.md
-.opencode/skills/onboarding/steps/09-pervaya-zadacha.md
-.opencode/skills/onboarding/steps/10-uborka-primerov.md
+.opencode/skills/onboarding/steps/07-proverka-pravil.md
+.opencode/skills/onboarding/steps/08-pervaya-zadacha.md
+.opencode/skills/onboarding/steps/09-uborka-primerov.md
 .opencode/skills/session-done/SKILL.md
 .opencode/skills/update/SKILL.md
 .opencode/skills/week-plan/SKILL.md
 .opencode/skills/weekly-review/SKILL.md
-0. Входящие/_index.md
-1. Проекты/_index.md
-2. Области/_index.md
-3. Ресурсы/_index.md
 3. Ресурсы/Светофор данных.md
 3. Ресурсы/Шаблоны/Записка.md
 3. Ресурсы/Шаблоны/Лог сессии.md
 3. Ресурсы/Шаблоны/Область.md
+3. Ресурсы/Шаблоны/Письмо.md
 3. Ресурсы/Шаблоны/План недели.md
 3. Ресурсы/Шаблоны/Проект.md
 3. Ресурсы/Шаблоны/Протокол встречи.md
-4. Архив/_index.md
-5. Дневник/_index.md
 AGENTS.md
 README.md
 ZZ. Служебное/system-files.txt
@@ -48,11 +40,18 @@ ZZ. Служебное/Запросы онбординга.md
 opencode.jsonc
 
 # Примеры
-# Удаляются на шаге 10 онбординга после подтверждения.
-1. Проекты/[example] Тендер на ЦОД заказчика/
-2. Области/[example] Команда/
-2. Области/[example] Подразделение/
-2. Области/[example] Совещания с директором/
-3. Ресурсы/[example] Регламенты/
+# Удаляются на шаге 9 онбординга после подтверждения. Другие файлы в папках примеров не удаляются.
+1. Проекты/[example] Тендер на ЦОД заказчика/AGENTS.md
+1. Проекты/[example] Тендер на ЦОД заказчика/_index.md
+1. Проекты/[example] Тендер на ЦОД заказчика/встречи/[example] [2026-12-02] Установочная встреча.md
+1. Проекты/[example] Тендер на ЦОД заказчика/документы/[example] [2026-12-03] Расчёт цены.md
+1. Проекты/[example] Тендер на ЦОД заказчика/документы/[example] Требования заказчика - выдержка.md
+2. Области/[example] Команда/_index.md
+2. Области/[example] Команда/встречи/[example] [2026-12-04] Встреча 1-1 с руководителем группы.md
+2. Области/[example] Подразделение/_index.md
+2. Области/[example] Подразделение/встречи/[example] [2026-12-01] Планёрка.md
+2. Области/[example] Совещания с директором/_index.md
+3. Ресурсы/[example] Регламенты/[example] Регламент согласования договоров.md
+3. Ресурсы/[example] Регламенты/_index.md
 5. Дневник/2026/12/[example] [2026-12-07] План недели.md
 ZZ. Служебное/sessions/[example] 2026-12-05.md
