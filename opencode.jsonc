@@ -1,0 +1,64 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+
+  // Все задачи по умолчанию идут на внутреннюю модель, включая заголовки сессий.
+  "model": "internal/main",
+  "small_model": "internal/main",
+  "default_agent": "основной",
+
+  // Сессии не публикуются по ссылке.
+  "share": "disabled",
+
+  // Только две модели: внутренняя и внешняя. Встроенные бесплатные модели отключены.
+  "enabled_providers": ["internal", "external"],
+
+  // Светофор данных подключается ко всем запросам отдельным файлом.
+  "instructions": ["3. Ресурсы/Светофор данных.md"],
+
+  // Подключение моделей. Значения задаёт ИТ-служба переменными окружения (см. README).
+  "provider": {
+    "internal": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Внутренняя модель",
+      "options": {
+        "baseURL": "{env:VAULT_INTERNAL_BASE_URL}",
+        "apiKey": "{env:VAULT_INTERNAL_API_KEY}"
+      },
+      "models": {
+        "main": { "name": "Внутренняя модель", "id": "{env:VAULT_INTERNAL_MODEL}" }
+      }
+    },
+    "external": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Внешняя модель",
+      "options": {
+        "baseURL": "{env:VAULT_EXTERNAL_BASE_URL}",
+        "apiKey": "{env:VAULT_EXTERNAL_API_KEY}"
+      },
+      "models": {
+        "main": { "name": "Внешняя модель", "id": "{env:VAULT_EXTERNAL_MODEL}" }
+      }
+    }
+  },
+
+  // Основной агент: внутренняя модель, стандартный системный промпт OpenCode.
+  "agent": {
+    "основной": {
+      "description": "Основной помощник руководителя. Работает на внутренней модели со всеми файлами хранилища.",
+      "mode": "primary",
+      "model": "internal/main"
+    }
+  },
+
+  // Общие права. Последнее совпавшее правило побеждает.
+  "permission": {
+    "read": { "*": "allow", "*.env": "deny", "*.env.*": "deny" },
+    "edit": "allow",
+    "bash": "ask",
+    "webfetch": "ask",
+    "websearch": "ask",
+    "external_directory": "ask",
+    // Запуск субагента «внешний» - только с согласия руководителя.
+    "task": { "*": "allow", "внешний": "ask" }
+  }
+}
